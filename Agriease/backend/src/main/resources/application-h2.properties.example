@@ -1,0 +1,53 @@
+# ===============================
+# H2 IN-MEMORY DATABASE FOR TESTING
+# ===============================
+# Use this profile for quick testing without any external database
+# PowerShell: mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
+# CMD:        mvn spring-boot:run -Dspring-boot.run.profiles=h2
+
+# H2 Configuration
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# H2 Console (for debugging)
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# JPA Configuration
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# ===============================
+# LOGGING
+# ===============================
+logging.level.org.hibernate.SQL=DEBUG
+logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE
+
+# ===============================
+# JWT
+# ===============================
+jwt.secret=your_base64_encoded_jwt_secret
+jwt.expiration-ms=86400000
+
+# ===============================
+# RAZORPAY
+# ===============================
+razorpay.key.id=your_razorpay_key_id
+razorpay.key.secret=your_razorpay_key_secret
+
+# ===============================
+# WEATHER API
+# ===============================
+weather.api.key=your_weather_api_key
+
+# ===============================
+# CLOUDINARY
+# ===============================
+cloudinary.cloud-name=your_cloudinary_cloud_name
+cloudinary.upload-preset=your_cloudinary_upload_preset
+
+spring.jpa.packages-to-scan=com.agriease

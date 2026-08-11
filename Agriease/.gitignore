@@ -1,0 +1,10 @@
+# Ignore large model weights that exceed GitHub limits
+ai-backend/Flask Deployed App/plant_disease_model_1_latest.pt
+
+# Ignore backend properties files containing secrets (use .example files as templates)
+backend/src/main/resources/application.properties
+backend/src/main/resources/application-h2.properties
+backend/src/main/resources/application-local.properties
+
+# Ignore uploaded user images
+backend/uploads/
