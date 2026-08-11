@@ -29,38 +29,39 @@
 
 ## 📑 Table of Contents
 
-- [Overview](#-overview)
-- [Problem Statement](#-problem-statement)
-- [Solution](#-solution)
-- [Key Features](#-key-features)
-- [User Roles](#-user-roles)
-- [System Architecture](#️-system-architecture)
-- [Application Workflows](#-application-workflows)
-- [AI Plant Disease Detection](#-ai-plant-disease-detection)
-- [AI Crop Advisor](#-ai-crop-advisor)
-- [Agricultural Marketplace](#-agricultural-marketplace)
-- [Equipment Rental](#-equipment-rental)
-- [GPS Land Measurement](#-gps-land-measurement)
-- [Weekly Crop Scheduling](#-weekly-crop-scheduling)
-- [Order & Delivery Management](#-order--delivery-management)
-- [Payment System](#-payment-system)
-- [Screenshots](#-screenshots)
-- [Technology Stack](#️-technology-stack)
-- [Project Structure](#-project-structure)
-- [Database](#️-database)
-- [Authentication & Security](#-authentication--security)
-- [Configuration](#️-configuration)
-- [Getting Started](#-getting-started)
-- [Running the Application](#️-running-the-application)
-- [API Overview](#-api-overview)
-- [Testing](#-testing)
-- [Limitations](#️-limitations)
-- [Future Scope](#-future-scope)
-- [Engineering Highlights](#-engineering-highlights)
-- [Documentation](#-documentation)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Author](#-author)
+- [Overview](#overview)
+- [Problem Statement](#problem-statement)
+- [Solution](#solution)
+- [Key Features](#key-features)
+- [User Roles](#user-roles)
+- [System Architecture](#system-architecture)
+- [Application Workflows](#application-workflows)
+- [AI Plant Disease Detection](#ai-plant-disease-detection)
+- [AI Crop Advisor](#ai-crop-advisor)
+- [Agricultural Marketplace](#agricultural-marketplace)
+- [Equipment Rental](#equipment-rental)
+- [GPS Land Measurement](#gps-land-measurement)
+- [Weekly Crop Scheduling](#weekly-crop-scheduling)
+- [Order & Delivery Management](#order--delivery-management)
+- [Payment System](#payment-system)
+- [Screenshots](#screenshots)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Database](#database)
+- [Authentication & Security](#authentication--security)
+- [Configuration](#configuration)
+- [Getting Started](#getting-started)
+- [Running the Application](#running-the-application)
+- [API Overview](#api-overview)
+- [Testing](#testing)
+- [Limitations](#limitations)
+- [Future Scope](#future-scope)
+- [Engineering Highlights](#engineering-highlights)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
+
 
 ---
 
@@ -290,19 +291,30 @@ Land measurement is implemented with a map-based tool (Leaflet) that:
 
 ## 📦 Order & Delivery Management
 
-**Order lifecycle:**
+AgriEase features an end-to-end multi-role delivery pipeline connecting **Farmers**, **Suppliers**, and **Delivery Agents**.
+
+### Order Status Lifecycle
 
 ```
-PENDING → CONFIRMED → ASSIGNED → PICKED_UP → OUT_FOR_DELIVERY → DELIVERED
-                                                                 ↘ FAILED_DELIVERY
-         → CANCELLED                                             ↘ RETURNED
+PENDING ──► CONFIRMED ──► ASSIGNED ──► PICKED_UP ──► OUT_FOR_DELIVERY ──► DELIVERED
+   │                                                                      ├──► FAILED_DELIVERY
+   └──► CANCELLED                                                         └──► RETURNED
 ```
 
-- **Farmers** can place orders, cancel pending orders, delete orders, and track delivery status.
-- **Suppliers** can confirm orders, assign delivery agents, and update order status.
-- **Delivery agents** can accept/reject assignments, mark pickup, mark out-for-delivery, mark delivered, upload proof of delivery, and collect COD payments.
-- Order display numbers are auto-sequenced per farmer for readability.
-- Delivery proof images are uploaded to Cloudinary.
+### Role Responsibilities in Delivery
+
+| Role | Actions & Permissions |
+|---|---|
+| **Farmer** | Place orders, track real-time delivery status timeline (`/api/orders/{id}/tracking`), cancel pending orders, view order history |
+| **Supplier** | Confirm incoming orders (`/api/orders/{id}/confirm`), view available delivery agents (`/api/orders/delivery-agents/available`), assign agent to order (`/api/orders/{id}/assign-agent/{agentId}`) |
+| **Delivery Agent** | View assigned deliveries (`/api/agent/orders`), accept/reject assignments (`/api/delivery/{id}/accept`), update status to pickup / out-for-delivery / delivered, upload proof of delivery photo to Cloudinary (`/api/delivery/{id}/upload-proof`), collect Cash-on-Delivery payments (`/api/delivery/{id}/collect-payment`) |
+
+### Key Features
+- **Auto-Sequenced Order Numbers**: Orders assigned formatted display numbers per farmer for easier user tracking.
+- **Proof of Delivery**: Delivery agents upload a photo signature/image upon delivery, stored securely on Cloudinary.
+- **COD Settlement**: Agents mark payments collected upon successful physical delivery.
+- **Real-Time Tracking Timeline**: Visual milestone tracking available to both farmers and suppliers.
+
 
 ---
 
